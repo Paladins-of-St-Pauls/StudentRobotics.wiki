@@ -7,23 +7,23 @@ Better turning:
         R.sleep(t)    
 
     def turn25(degrees):
-        if math.fabs(degrees) > 1:
+        if math.fabs(degrees) >= 1:
             turnXX(degrees, 25, -0.5404, 85.86)
 
     def turn50(degrees):
-        if math.fabs(degrees) > 4:
+        if math.fabs(degrees) >= 4:
             turnXX(degrees, 50, -1.597, 174.9)
         else:
             turn25(degrees)
 
     def turn75(degrees):
-        if math.fabs(degrees) > 15:
+        if math.fabs(degrees) >= 15:
             turnXX(degrees, 75, -9.562, 269.5)
         else:
             turn50(degrees)
 
     def turn100(degrees):
-        if math.fabs(degrees) > 25:
+        if math.fabs(degrees) >= 25:
             turnXX(degrees, 100, -20.15, 345.2)
         else:
             turn75(degrees)
