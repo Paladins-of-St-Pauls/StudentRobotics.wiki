@@ -4,3 +4,5 @@
        PYTHONPATH=.\competition-simulator-sr2021.8\modules
 
 3. Restart vscode and you should now be able to get code-insight hints from sr.robot classes
+
+This will only work if you open the folder in vscode. If you only open robot.py then it won't work.
