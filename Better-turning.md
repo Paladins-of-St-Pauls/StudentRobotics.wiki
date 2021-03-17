@@ -28,9 +28,9 @@ Better turning:
         else:
             turn75(degrees)
 
-There are four turning speeds 25, 50, 75 and 100. For small angles the higher speeds will fallback to the lower speeds. Trying to turn less than a degree does nothing.
+There are four turning speeds 25, 50, 75 and 100. For small angles the higher speeds will fall-back to the lower speeds. Trying to turn less than a degree does nothing.
 
-For completeness: Below is the test code which generated the parameters. The robot was turned for a fixed time, a number times each and then averaged. a range of fixed times was measured and a linear/polynomial regression applied. All the the power curves were well fitted (R-value close to 1) to a line and the linear regression gives the turning degrees in the form of y = mx + c. where y is degrees and x is time. re-arranging allows us to calculate time from degrees and this is encoded into the four functions above. Because the y-intercept is above the x-axis, for the faster speeds there are some small degrees values which would result in negative time. Negative time is not allowed as it causes the universe to explode, so the functions fall-back to lower speeds as a form of self preservation.
+For completeness: Below is the test code which generated the parameters. The robot was turned for a fixed time, a number times each and then averaged. a range of fixed times was measured and a linear/polynomial regression applied. All the the power curves were well fitted (R-value close to 1) to a line and the linear regression gives the turning degrees in the form of y = mx + c. where y is degrees and x is time. re-arranging allows us to calculate time from degrees and this is encoded into the four functions above [ x = (y-c)/m]. The errors are larger for small angles at high speeds, so the function s automatically fall-back to lower speeds for low degrees values.
 
 
     def test_rotation(sleep_time, power, iterations=100, heading_iterations=1000):
